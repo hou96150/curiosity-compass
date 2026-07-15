@@ -1,0 +1,148 @@
+:root {
+  color-scheme: dark;
+  --ink: #f2f3e8;
+  --muted: #aebbb2;
+  --bg: #091510;
+  --panel: #10221b;
+  --panel-light: #173127;
+  --line: rgba(226, 240, 229, 0.16);
+  --accent: #dbff69;
+  --accent-ink: #14210d;
+  --warm: #ffb86b;
+  --radius: 22px;
+  font-family: Inter, "Noto Sans TC", "Segoe UI", sans-serif;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; min-height: 100vh; background: var(--bg); color: var(--ink); line-height: 1.6; }
+button, input, textarea { font: inherit; }
+button { cursor: pointer; }
+.hidden { display: none !important; }
+.skip-link { position: fixed; top: -60px; left: 16px; z-index: 20; padding: 10px 16px; background: var(--accent); color: var(--accent-ink); }
+.skip-link:focus { top: 12px; }
+.noise { position: fixed; inset: 0; pointer-events: none; opacity: .07; z-index: -1; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E"); }
+
+.site-header, main, footer { width: min(1180px, calc(100% - 40px)); margin-inline: auto; }
+.site-header { height: 88px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--line); }
+.brand { display: flex; align-items: center; gap: 12px; color: var(--ink); text-decoration: none; font-weight: 800; letter-spacing: .02em; }
+.brand small { display: block; color: var(--muted); font-size: 10px; letter-spacing: .13em; text-transform: uppercase; }
+.brand-mark { width: 38px; height: 38px; display: grid; place-items: center; border-radius: 50%; color: var(--accent-ink); background: var(--accent); }
+.text-button, .sample-button { color: var(--ink); background: none; border: 0; text-decoration: underline; text-underline-offset: 5px; }
+
+.hero { min-height: calc(100vh - 150px); display: grid; grid-template-columns: 1.12fr .88fr; gap: clamp(40px, 7vw, 100px); align-items: center; padding: 72px 0 90px; }
+.eyebrow { margin: 0 0 18px; color: var(--accent); font-size: 12px; font-weight: 800; letter-spacing: .18em; }
+.hero h1, .quest-header h1 { margin: 0; font-size: clamp(48px, 6.7vw, 88px); line-height: 1.03; letter-spacing: -.055em; }
+.hero h1 em { color: var(--accent); font-style: normal; }
+.hero-intro { max-width: 660px; margin: 28px 0 42px; color: var(--muted); font-size: 18px; }
+.principles { display: flex; gap: 28px; flex-wrap: wrap; }
+.principles span { color: var(--muted); font-size: 13px; }
+.principles b { margin-right: 7px; color: var(--warm); }
+
+.setup-card { padding: clamp(26px, 4vw, 44px); background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: 0 28px 90px rgba(0,0,0,.24); }
+.card-kicker { display: flex; align-items: center; gap: 10px; margin-bottom: 30px; color: var(--muted); font-size: 13px; }
+.card-kicker span { width: 26px; height: 1px; background: var(--accent); }
+.setup-card > label, fieldset legend, #logForm label { display: block; margin: 20px 0 8px; color: #dfe6df; font-size: 13px; font-weight: 700; }
+input, textarea { width: 100%; border: 1px solid var(--line); border-radius: 12px; outline: 0; background: rgba(4, 14, 10, .55); color: var(--ink); transition: border .2s, box-shadow .2s; }
+input { height: 52px; padding: 0 15px; }
+textarea { padding: 13px 15px; resize: vertical; }
+input:focus, textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(219,255,105,.12); }
+fieldset { margin: 18px 0 28px; padding: 0; border: 0; }
+.time-options { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.time-options input { position: absolute; opacity: 0; pointer-events: none; }
+.time-options span { height: 58px; display: flex; align-items: baseline; justify-content: center; gap: 5px; border: 1px solid var(--line); border-radius: 12px; color: var(--muted); font-weight: 800; }
+.time-options small { font-size: 11px; font-weight: 500; }
+.time-options input:checked + span { color: var(--accent-ink); border-color: var(--accent); background: var(--accent); }
+.primary-button, .secondary-button, .complete-button { border: 0; border-radius: 999px; font-weight: 800; }
+.primary-button { width: 100%; height: 56px; display: flex; align-items: center; justify-content: space-between; padding: 0 22px; background: var(--accent); color: var(--accent-ink); }
+.primary-button:hover, .secondary-button:hover { filter: brightness(.92); transform: translateY(-1px); }
+.sample-button { width: 100%; margin-top: 17px; color: var(--muted); font-size: 13px; }
+
+.workspace { padding: 70px 0 100px; }
+.quest-header { display: flex; align-items: center; justify-content: space-between; gap: 30px; margin-bottom: 56px; }
+.quest-header h1 { max-width: 820px; font-size: clamp(42px, 6vw, 78px); }
+.quest-header > div > p:last-child { color: var(--muted); font-size: 17px; }
+.progress-dial { flex: 0 0 126px; width: 126px; height: 126px; display: grid; place-items: center; border-radius: 50%; background: conic-gradient(var(--accent) calc(var(--progress) * 1%), var(--panel-light) 0); }
+.progress-dial::before { content: ""; position: absolute; width: 108px; height: 108px; border-radius: 50%; background: var(--bg); }
+.progress-dial div { position: relative; z-index: 1; text-align: center; }
+.progress-dial strong, .progress-dial span { display: block; }
+.progress-dial strong { font-size: 27px; line-height: 1.2; }
+.progress-dial span { color: var(--muted); font-size: 11px; }
+
+.workspace-grid { display: grid; grid-template-columns: 280px 1fr; gap: 26px; align-items: start; }
+.day-list { display: grid; gap: 8px; }
+.day-list button { width: 100%; display: grid; grid-template-columns: 38px 1fr 24px; gap: 10px; align-items: center; padding: 13px 14px; text-align: left; color: var(--muted); border: 1px solid transparent; border-radius: 14px; background: transparent; }
+.day-list button:hover { background: rgba(255,255,255,.03); }
+.day-list button.active { color: var(--ink); border-color: var(--line); background: var(--panel-light); }
+.day-list button.done .day-number { color: var(--accent-ink); background: var(--accent); border-color: var(--accent); }
+.day-number { width: 34px; height: 34px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 50%; font-size: 11px; }
+.day-list small, .day-list strong { display: block; }
+.day-list small { font-size: 9px; letter-spacing: .13em; opacity: .65; }
+.day-list strong { font-size: 13px; }
+.day-arrow { text-align: right; opacity: 0; }
+.day-list button.active .day-arrow { opacity: 1; }
+
+.mission-card { min-height: 600px; padding: clamp(28px, 5vw, 58px); border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); }
+.mission-meta { display: flex; justify-content: space-between; padding-bottom: 18px; border-bottom: 1px solid var(--line); color: var(--muted); font-size: 12px; letter-spacing: .1em; }
+.mission-phase { margin: 38px 0 5px; color: var(--warm); font-size: 12px; font-weight: 800; letter-spacing: .13em; }
+.mission-card h2 { margin: 0; font-size: clamp(30px, 4vw, 49px); line-height: 1.2; letter-spacing: -.035em; }
+.mission-description { max-width: 720px; margin: 20px 0 30px; color: var(--muted); font-size: 17px; }
+.mission-prompt { display: flex; gap: 18px; padding: 18px 20px; border-left: 3px solid var(--accent); background: rgba(219,255,105,.06); }
+.mission-prompt > span { color: var(--accent); }
+.mission-prompt small { color: var(--muted); }
+.mission-prompt p { margin: 2px 0 0; font-weight: 700; }
+#logForm { margin-top: 28px; }
+.mission-actions { display: flex; align-items: center; gap: 16px; margin-top: 24px; }
+.complete-button { min-width: 145px; padding: 13px 20px; background: var(--accent); color: var(--accent-ink); }
+.complete-button.is-complete { color: var(--ink); background: transparent; border: 1px solid var(--line); }
+.save-status { color: var(--muted); font-size: 12px; }
+
+.export-card { margin-top: 28px; padding: 36px 42px; display: flex; align-items: center; justify-content: space-between; gap: 30px; border-radius: var(--radius); background: var(--accent); color: var(--accent-ink); }
+.export-card .eyebrow { margin-bottom: 7px; color: #526320; }
+.export-card h2, .export-card p { margin: 0; }
+.export-card h2 { font-size: 27px; }
+.export-card p { opacity: .75; }
+.secondary-button { padding: 14px 22px; white-space: nowrap; background: var(--accent-ink); color: var(--accent); }
+
+footer { min-height: 90px; display: flex; align-items: center; justify-content: space-between; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; }
+dialog { width: min(460px, calc(100% - 32px)); padding: 0; color: var(--ink); border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); }
+dialog::backdrop { background: rgba(0,0,0,.72); backdrop-filter: blur(4px); }
+dialog form { padding: 32px; }
+dialog h2 { margin: 0; }
+dialog p:not(.eyebrow) { color: var(--muted); }
+.dialog-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 26px; }
+.dialog-actions button { padding: 10px 15px; color: var(--ink); border: 1px solid var(--line); border-radius: 10px; background: transparent; }
+.dialog-actions .danger-button { color: #20100b; border-color: var(--warm); background: var(--warm); }
+
+@media (max-width: 820px) {
+  .hero { grid-template-columns: 1fr; padding-top: 50px; }
+  .hero-copy { text-align: center; }
+  .hero-intro { margin-inline: auto; }
+  .principles { justify-content: center; }
+  .workspace-grid { grid-template-columns: 1fr; }
+  .day-list { display: flex; overflow-x: auto; padding-bottom: 8px; }
+  .day-list button { flex: 0 0 145px; grid-template-columns: 34px 1fr; }
+  .day-arrow { display: none; }
+}
+
+@media (max-width: 560px) {
+  .site-header, main, footer { width: min(100% - 24px, 1180px); }
+  .site-header { height: 72px; }
+  .brand small { display: none; }
+  .hero { padding: 40px 0 60px; }
+  .hero h1 { font-size: 45px; }
+  .principles { gap: 10px 18px; }
+  .quest-header { align-items: flex-end; }
+  .progress-dial { width: 92px; height: 92px; flex-basis: 92px; }
+  .progress-dial::before { width: 78px; height: 78px; }
+  .progress-dial strong { font-size: 21px; }
+  .mission-card { padding: 26px 20px; }
+  .export-card { padding: 28px 24px; align-items: stretch; flex-direction: column; }
+  footer { flex-direction: column; justify-content: center; gap: 4px; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-copy, .setup-card, .workspace { animation: rise .55s ease both; }
+  .setup-card { animation-delay: .08s; }
+  @keyframes rise { from { opacity: 0; transform: translateY(14px); } }
+}

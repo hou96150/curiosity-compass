@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="好奇羅盤：把想學的主題，變成七天內做得完、看得見成果的學習任務。">
+  <meta name="theme-color" content="#0d1f1a">
+  <title>好奇羅盤 Curiosity Compass</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要內容</a>
+  <div class="noise" aria-hidden="true"></div>
+  <header class="site-header">
+    <a class="brand" href="#" aria-label="好奇羅盤首頁">
+      <span class="brand-mark" aria-hidden="true">✦</span>
+      <span>好奇羅盤 <small>Curiosity Compass</small></span>
+    </a>
+    <button class="text-button hidden" id="newQuestButton" type="button">建立新任務</button>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="setupView">
+      <div class="hero-copy">
+        <p class="eyebrow">LEARN BY MAKING</p>
+        <h1>別只收藏知識。<br><em>做出一個證明。</em></h1>
+        <p class="hero-intro">輸入一個你好奇的主題，好奇羅盤會把它拆成 7 天微型任務。每天留下作品、筆記或連結，最後匯出成一份看得見的學習歷程。</p>
+        <div class="principles" aria-label="產品特色">
+          <span><b>01</b> 七天可完成</span>
+          <span><b>02</b> 每天有產出</span>
+          <span><b>03</b> 資料留在裝置</span>
+        </div>
+      </div>
+
+      <form class="setup-card" id="questForm">
+        <div class="card-kicker"><span></span>設定你的方向</div>
+        <label for="topic">這週想弄懂什麼？</label>
+        <input id="topic" name="topic" maxlength="60" placeholder="例如：人工智慧如何辨識圖片" required>
+
+        <label for="outcome">七天後，想拿出什麼成果？</label>
+        <input id="outcome" name="outcome" maxlength="80" placeholder="例如：做一個能解釋原理的小網頁" required>
+
+        <fieldset>
+          <legend>每天可以投入多少時間？</legend>
+          <div class="time-options">
+            <label><input type="radio" name="minutes" value="15"><span>15<small>分鐘</small></span></label>
+            <label><input type="radio" name="minutes" value="30" checked><span>30<small>分鐘</small></span></label>
+            <label><input type="radio" name="minutes" value="60"><span>60<small>分鐘</small></span></label>
+          </div>
+        </fieldset>
+
+        <button class="primary-button" type="submit"><span>產生我的 7 日任務</span><span aria-hidden="true">↗</span></button>
+        <button class="sample-button" id="sampleButton" type="button">先看看範例</button>
+      </form>
+    </section>
+
+    <section class="workspace hidden" id="workspaceView" aria-live="polite">
+      <div class="quest-header">
+        <div>
+          <p class="eyebrow">YOUR 7-DAY QUEST</p>
+          <h1 id="questTitle"></h1>
+          <p id="questOutcome"></p>
+        </div>
+        <div class="progress-dial" id="progressDial" style="--progress: 0">
+          <div><strong id="progressNumber">0%</strong><span>已完成</span></div>
+        </div>
+      </div>
+
+      <div class="workspace-grid">
+        <nav class="day-list" id="dayList" aria-label="七日任務清單"></nav>
+
+        <article class="mission-card" id="missionCard">
+          <div class="mission-meta">
+            <span id="dayLabel"></span>
+            <span id="timeLabel"></span>
+          </div>
+          <p class="mission-phase" id="phaseLabel"></p>
+          <h2 id="missionTitle"></h2>
+          <p class="mission-description" id="missionDescription"></p>
+
+          <div class="mission-prompt">
+            <span aria-hidden="true">→</span>
+            <div><small>今天的產出</small><p id="deliverableText"></p></div>
+          </div>
+
+          <form id="logForm">
+            <label for="evidence">證據或作品連結</label>
+            <textarea id="evidence" rows="3" maxlength="500" placeholder="貼上連結，或簡短描述你完成的作品……"></textarea>
+            <label for="reflection">一句話反思</label>
+            <textarea id="reflection" rows="3" maxlength="500" placeholder="我原本以為……，實際動手後發現……"></textarea>
+            <div class="mission-actions">
+              <button class="complete-button" id="completeButton" type="submit">標記完成</button>
+              <span class="save-status" id="saveStatus" role="status"></span>
+            </div>
+          </form>
+        </article>
+      </div>
+
+      <section class="export-card">
+        <div>
+          <p class="eyebrow">MAKE IT VISIBLE</p>
+          <h2>把過程變成你的學習歷程</h2>
+          <p>匯出 Markdown，保留每一天的任務、證據與反思。</p>
+        </div>
+        <button class="secondary-button" id="exportButton" type="button">匯出學習紀錄 ↓</button>
+      </section>
+    </section>
+  </main>
+
+  <footer><span>Designed for curious minds.</span><span>資料只儲存在你的瀏覽器</span></footer>
+
+  <dialog id="resetDialog">
+    <form method="dialog">
+      <p class="eyebrow">START AGAIN</p>
+      <h2>要建立新的學習任務嗎？</h2>
+      <p>目前的紀錄會從這個瀏覽器移除。建議先匯出備份。</p>
+      <div class="dialog-actions">
+        <button value="cancel">保留目前任務</button>
+        <button class="danger-button" id="confirmReset" value="confirm">清除並重來</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
